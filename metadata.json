@@ -1,0 +1,6 @@
+{
+  "name": "ARTDOM — أكاديمية الصحة والسلامة المهنية",
+  "description": "تجربة ألعاب تعليمية تفاعلية بنظام سؤال وجواب وتلعيب (Gamification) لمادة الصحة والسلامة المهنية وفق الهوية البصرية لـ ARTDOM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

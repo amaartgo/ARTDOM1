@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-artdom-mint: #00A884;
+  --color-artdom-emerald: #008F72;
+  --color-artdom-aqua: #00C2A8;
+  --color-artdom-sky: #1FA8E0;
+  --color-artdom-periwinkle: #6C7BFF;
+  --color-artdom-cobalt: #142D8C;
+  --color-artdom-cobalt-hover: #0F2370;
+  --color-artdom-ink: #0F2942;
+  --color-artdom-muted: #46607A;
+  --color-artdom-surface: #F4FAFC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-artdom-ink);
+    background-color: #0FB7B4;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color: #EBF5FA;
+    background-color: #071426;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 8% 88%, rgba(0, 206, 168, 0.92) 0%, rgba(0, 206, 168, 0) 48%),
+      radial-gradient(circle at 92% 10%, rgba(114, 122, 255, 0.92) 0%, rgba(114, 122, 255, 0) 52%),
+      radial-gradient(circle at 52% 48%, rgba(28, 178, 226, 0.85) 0%, rgba(28, 178, 226, 0) 62%),
+      linear-gradient(135deg, #6E7BFF 0%, #24B2E3 48%, #00C4A7 100%);
+    background-attachment: fixed;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html[data-theme="dark"] body {
+    background:
+      radial-gradient(circle at 12% 85%, rgba(0, 168, 132, 0.24) 0%, rgba(0, 168, 132, 0) 46%),
+      radial-gradient(circle at 88% 12%, rgba(76, 102, 224, 0.26) 0%, rgba(76, 102, 224, 0) 50%),
+      radial-gradient(circle at 50% 48%, rgba(18, 94, 138, 0.22) 0%, rgba(18, 94, 138, 0) 60%),
+      linear-gradient(145deg, #06101F 0%, #0A1B31 52%, #07222D 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.artdom-card {
+  background: rgba(246, 251, 253, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 20px 50px -22px rgba(15, 41, 66, 0.24),
+    0 4px 14px -4px rgba(20, 45, 140, 0.08);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.artdom-card-subtle {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 28px -14px rgba(15, 41, 66, 0.16);
+}
+
+.artdom-highlight {
+  display: inline;
+  background: linear-gradient(180deg, transparent 52%, rgba(0, 194, 168, 0.28) 52%, rgba(0, 194, 168, 0.28) 94%, transparent 94%);
+  color: #007A65;
+  padding-inline: 0.2rem;
+  border-radius: 0.2rem;
+}
+
+.artdom-cobalt-emblem {
+  background: linear-gradient(145deg, #1B38A8 0%, #12287A 100%);
+  box-shadow: 0 12px 24px -10px rgba(20, 45, 140, 0.48);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   ARTDOM Night Reading Mode (وضع القراءة الليلية)
+   Eye-friendly midnight-slate glass surfaces with crisp luminous contrast
+   ============================================================================ */
+html[data-theme="dark"] header {
+  background-color: rgba(8, 20, 36, 0.9) !important;
+  border-color: rgba(148, 210, 232, 0.14) !important;
+}
+
+html[data-theme="dark"] header nav[aria-label="قائمة الجوال"],
+html[data-theme="dark"] header nav[aria-label="Mobile Menu"] {
+  background-color: #0B1B30 !important;
+  border-color: rgba(148, 210, 232, 0.14) !important;
+}
+
+html[data-theme="dark"] .artdom-card {
+  background: rgba(13, 28, 48, 0.9);
+  border-color: rgba(108, 234, 214, 0.16);
+  box-shadow:
+    0 24px 54px -20px rgba(0, 0, 0, 0.65),
+    0 4px 16px -4px rgba(0, 168, 132, 0.1);
+}
+
+html[data-theme="dark"] .artdom-card-subtle {
+  background: rgba(16, 34, 58, 0.85);
+  border-color: rgba(148, 210, 232, 0.14);
+}
+
+html[data-theme="dark"] .artdom-highlight {
+  background: linear-gradient(180deg, transparent 52%, rgba(0, 194, 168, 0.34) 52%, rgba(0, 194, 168, 0.34) 94%, transparent 94%);
+  color: #6CEAD6;
+}
+
+/* Inner white surfaces inside cards adapt to deep slate-navy */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-white\/92,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/85,
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/75,
+html[data-theme="dark"] .bg-white\/60 {
+  background-color: rgba(19, 39, 64, 0.88) !important;
+}
+
+/* Keep the ARTDOM logo pill in footer crisp white so the brand mark stays clear */
+html[data-theme="dark"] .artdom-logo-badge {
+  background-color: #F4FAFC !important;
+}
+
+/* Typography ink adaptation for Night Reading Mode */
+html[data-theme="dark"] .text-\[\#0F2942\] {
+  color: #F0F7FB !important;
+}
+
+html[data-theme="dark"] .text-\[\#1E3A5F\],
+html[data-theme="dark"] .text-\[\#334E68\] {
+  color: #C7DCEB !important;
+}
+
+html[data-theme="dark"] .text-\[\#46607A\],
+html[data-theme="dark"] .text-\[\#627D98\] {
+  color: #93B4CC !important;
+}
+
+html[data-theme="dark"] .text-\[\#007A65\] {
+  color: #5CE4C9 !important;
+}
+
+html[data-theme="dark"] .text-\[\#142D8C\] {
+  color: #88A8FF !important;
+}
+
+/* Subtle borders & progress track surfaces in Night Mode */
+html[data-theme="dark"] .border-\[\#0F2942\]\/15,
+html[data-theme="dark"] .border-\[\#0F2942\]\/12,
+html[data-theme="dark"] .border-\[\#0F2942\]\/10,
+html[data-theme="dark"] .border-\[\#0F2942\]\/8 {
+  border-color: rgba(148, 210, 232, 0.16) !important;
+}
+
+html[data-theme="dark"] .bg-\[\#0F2942\]\/10,
+html[data-theme="dark"] .bg-\[\#0F2942\]\/8,
+html[data-theme="dark"] .bg-\[\#0F2942\]\/6 {
+  background-color: rgba(148, 210, 232, 0.12) !important;
+}
+
+/* Semantic feedback tint surfaces for Night Mode */
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-amber-50\/90,
+html[data-theme="dark"] .bg-amber-100 {
+  background-color: rgba(180, 115, 16, 0.22) !important;
+  border-color: rgba(245, 178, 56, 0.4) !important;
+}
+
+html[data-theme="dark"] .text-amber-900,
+html[data-theme="dark"] .text-amber-800,
+html[data-theme="dark"] .text-amber-700 {
+  color: #FBD38D !important;
+}
+
+html[data-theme="dark"] .bg-red-50,
+html[data-theme="dark"] .bg-red-50\/50,
+html[data-theme="dark"] .bg-red-100 {
+  background-color: rgba(197, 48, 48, 0.2) !important;
+  border-color: rgba(248, 113, 113, 0.42) !important;
+}
+
+html[data-theme="dark"] .text-red-800,
+html[data-theme="dark"] .text-red-700,
+html[data-theme="dark"] .text-red-600 {
+  color: #FCA5A5 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#00A884\]\/12,
+html[data-theme="dark"] .bg-\[\#00A884\]\/14,
+html[data-theme="dark"] .bg-\[\#00A884\]\/10,
+html[data-theme="dark"] .bg-\[\#00A884\]\/8 {
+  background-color: rgba(0, 168, 132, 0.2) !important;
+}
+
+html[data-theme="dark"] .bg-\[\#142D8C\]\/10,
+html[data-theme="dark"] .bg-\[\#142D8C\]\/8 {
+  background-color: rgba(74, 114, 245, 0.22) !important;
+}
+
+html[data-theme="dark"] footer {
+  background-color: rgba(5, 14, 26, 0.82) !important;
+  border-color: rgba(148, 210, 232, 0.14) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
