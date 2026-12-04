@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Timer,
   Trophy,
+  Volume2,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -26,6 +27,7 @@ import {
 import { OPTION_LETTERS, UI_COPY, type Language } from '../i18n/translations';
 import { soundEngine } from '../utils/sound';
 import { HighlightedText, SafetySignVisual } from './HighlightedText';
+import { LectureVoice } from './LectureVoice';
 
 interface TimedReviewViewProps {
   course: CourseModule;
@@ -72,6 +74,7 @@ export function TimedReviewView({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [timedOut, setTimedOut] = useState(false);
   const [lastXpGain, setLastXpGain] = useState(0);
+  const [showVoiceSummary, setShowVoiceSummary] = useState(false);
 
   const t = UI_COPY[lang];
   const tm = t.timed;
@@ -79,6 +82,7 @@ export function TimedReviewView({
   const BackArrow = lang === 'en' ? ArrowLeft : ArrowRight;
   const ForwardArrow = lang === 'en' ? ArrowRight : ArrowLeft;
   const localizedCourse = useMemo(() => localizeCourse(course, lang), [course, lang]);
+  const isUnitCourse = course.unitType === 'unit';
 
   const scopedPool =
     lectureScope === 'all'
@@ -257,6 +261,9 @@ export function TimedReviewView({
                 <Timer className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#1FA8E0]/14 px-3 py-0.5 text-xs font-black text-[#0C6894] mb-1">
+                  <span>غرفة الانتظار وجاهزية التحدي (Lobby)</span>
+                </div>
                 <h1 className="text-2xl font-black text-[#0F2942]">{tm.title}</h1>
                 <p className="text-xs font-medium text-[#46607A]">
                   {localizedCourse.title} · {tm.subtitleSuffix}
@@ -315,7 +322,7 @@ export function TimedReviewView({
                       : 'border border-[#0F2942]/12 bg-white text-[#334E68] hover:text-[#0F2942]'
                   }`}
                 >
-                  {tm.allLectures} ({localizedCourse.lectures.length})
+                  {isUnitCourse ? tm.allUnits : tm.allLectures} ({localizedCourse.lectures.length})
                 </button>
                 {localizedCourse.lectures.map((l) => (
                   <button
@@ -460,6 +467,17 @@ export function TimedReviewView({
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setShowVoiceSummary(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#00A884] to-[#1FA8E0] px-6 py-3 text-sm font-bold text-white shadow-md hover:opacity-95 transition-all"
+            >
+              <Volume2 className="h-4 w-4" aria-hidden="true" />
+              <span>اسمع ملخصك الصوتي</span>
+            </button>
+            <button
+              type="button"
               onClick={() => startRound(lectureScope, roundSize, secondsPerQuestion)}
               className="inline-flex items-center gap-2 rounded-2xl bg-[#142D8C] px-6 py-3 text-sm font-bold text-white hover:bg-[#0F2370]"
             >
@@ -487,6 +505,21 @@ export function TimedReviewView({
               {t.backHome}
             </button>
           </div>
+
+          {showVoiceSummary && (
+            <div className="mt-6">
+              <LectureVoice
+                courseTitle={localizedCourse.title}
+                correctCount={correctCount}
+                totalCount={answeredCount}
+                elapsedSec={roundElapsedSec}
+                questions={deck}
+                answers={{}}
+                lang={lang}
+                onClose={() => setShowVoiceSummary(false)}
+              />
+            </div>
+          )}
         </section>
       </div>
     );

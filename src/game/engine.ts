@@ -7,7 +7,7 @@ import type {
   LectureMeta,
 } from '../data/courses/types';
 
-export type GameMode = 'home' | 'study' | 'timed' | 'exam';
+export type GameMode = 'home' | 'schedules' | 'study' | 'timed' | 'exam' | 'games' | 'knowledge' | 'certificate';
 
 export interface RankInfo {
   level: number;
@@ -24,14 +24,55 @@ export interface AchievementDef {
   icon: 'shield' | 'flame' | 'zap' | 'award' | 'book' | 'target' | 'check' | 'crown';
 }
 
+export interface ExamAttemptLectureStat {
+  lectureId: LectureId;
+  correct: number;
+  total: number;
+  percent: number;
+}
+
 export interface ExamRecord {
   id: string;
+  attemptNumber?: number;
   completedAt: string;
   scorePercent: number;
   correctCount: number;
   totalQuestions: number;
   passed: boolean;
   durationSec: number;
+  weakestLectureId?: LectureId | null;
+  byLecture?: ExamAttemptLectureStat[];
+}
+
+export interface ExamAttemptComparisonItem {
+  record: ExamRecord;
+  attemptNumber: number;
+  deltaFromPrevious: number | null;
+}
+
+export interface LectureTrendStat {
+  lectureId: LectureId;
+  avgPercent: number;
+  firstPercent: number;
+  latestPercent: number;
+  delta: number;
+  attemptsCount: number;
+}
+
+export interface ExamHistoryComparison {
+  totalAttempts: number;
+  chronological: ExamAttemptComparisonItem[];
+  firstPercent: number | null;
+  latestPercent: number | null;
+  bestPercent: number | null;
+  worstPercent: number | null;
+  averagePercent: number | null;
+  overallDelta: number | null;
+  lastStepDelta: number | null;
+  trend: 'empty' | 'single' | 'improving' | 'declining' | 'steady';
+  lectureTrends: LectureTrendStat[];
+  problemLecture: LectureTrendStat | null;
+  mostImprovedLecture: LectureTrendStat | null;
 }
 
 export interface LearnerProfile {
@@ -622,14 +663,23 @@ export function applyExamResultToProfile(
     }
   }
 
+  const nextAttemptNumber = profile.examsCompleted + 1;
   const record: ExamRecord = {
-    id: `exam-${Date.now()}`,
+    id: `exam-${Date.now()}-${nextAttemptNumber}`,
+    attemptNumber: nextAttemptNumber,
     completedAt: new Date().toISOString(),
     scorePercent: report.scorePercent,
     correctCount: report.correctCount,
     totalQuestions: report.totalQuestions,
     passed: report.passed,
     durationSec: report.durationSec,
+    weakestLectureId: report.weakestLectureId,
+    byLecture: report.byLecture.map((item) => ({
+      lectureId: item.lectureId,
+      correct: item.correct,
+      total: item.total,
+      percent: item.percent,
+    })),
   };
 
   const nextProfile: LearnerProfile = {
@@ -639,9 +689,9 @@ export function applyExamResultToProfile(
     totalCorrect: profile.totalCorrect + report.correctCount,
     masteredIds: Array.from(mastered),
     wrongIds: Array.from(wrong),
-    examsCompleted: profile.examsCompleted + 1,
+    examsCompleted: nextAttemptNumber,
     bestExamPercent: Math.max(profile.bestExamPercent, report.scorePercent),
-    examHistory: [record, ...profile.examHistory].slice(0, 8),
+    examHistory: [record, ...profile.examHistory].slice(0, 30),
   };
 
   return {
@@ -650,6 +700,129 @@ export function applyExamResultToProfile(
       unlockedBadges: evaluateUnlockedBadges(nextProfile, course),
     },
     report,
+  };
+}
+
+/**
+ * Analyzes a learner's exam history chronologically (Attempt 1 -> Attempt N)
+ * to compute step-by-step score deltas, overall progression trend, and
+ * recurring problem lecture/unit across attempts.
+ */
+export function buildExamHistoryComparison(
+  history: readonly ExamRecord[],
+  lectures: readonly LectureMeta[] = OHS_COURSE.lectures,
+): ExamHistoryComparison {
+  if (history.length === 0) {
+    return {
+      totalAttempts: 0,
+      chronological: [],
+      firstPercent: null,
+      latestPercent: null,
+      bestPercent: null,
+      worstPercent: null,
+      averagePercent: null,
+      overallDelta: null,
+      lastStepDelta: null,
+      trend: 'empty',
+      lectureTrends: [],
+      problemLecture: null,
+      mostImprovedLecture: null,
+    };
+  }
+
+  // `examHistory` is stored newest-first; reverse to get Attempt 1 -> Attempt N
+  const ordered = [...history].reverse();
+
+  const chronological: ExamAttemptComparisonItem[] = ordered.map((record, idx) => {
+    const attemptNumber = record.attemptNumber ?? idx + 1;
+    const prev = idx > 0 ? ordered[idx - 1] : null;
+    const deltaFromPrevious = prev ? record.scorePercent - prev.scorePercent : null;
+    return {
+      record,
+      attemptNumber,
+      deltaFromPrevious,
+    };
+  });
+
+  const scores = ordered.map((r) => r.scorePercent);
+  const firstPercent = scores[0];
+  const latestPercent = scores[scores.length - 1];
+  const bestPercent = Math.max(...scores);
+  const worstPercent = Math.min(...scores);
+  const averagePercent = Math.round(scores.reduce((sum, s) => sum + s, 0) / scores.length);
+  const overallDelta = ordered.length >= 2 ? latestPercent - firstPercent : null;
+  const lastStepDelta =
+    ordered.length >= 2 ? latestPercent - scores[scores.length - 2] : null;
+
+  let trend: ExamHistoryComparison['trend'] = 'single';
+  if (ordered.length >= 2 && overallDelta !== null) {
+    if (overallDelta > 0) trend = 'improving';
+    else if (overallDelta < 0) trend = 'declining';
+    else trend = 'steady';
+  }
+
+  // Aggregate per-lecture performance across all attempts that include `byLecture`
+  const lectureTrends: LectureTrendStat[] = [];
+  for (const lecture of lectures) {
+    const percents: number[] = [];
+    for (const rec of ordered) {
+      const stat = rec.byLecture?.find((b) => b.lectureId === lecture.id && b.total > 0);
+      if (stat) {
+        percents.push(stat.percent);
+      }
+    }
+    if (percents.length > 0) {
+      const avgPercent = Math.round(
+        percents.reduce((sum, p) => sum + p, 0) / percents.length,
+      );
+      const firstLec = percents[0];
+      const latestLec = percents[percents.length - 1];
+      lectureTrends.push({
+        lectureId: lecture.id,
+        avgPercent,
+        firstPercent: firstLec,
+        latestPercent: latestLec,
+        delta: latestLec - firstLec,
+        attemptsCount: percents.length,
+      });
+    }
+  }
+
+  let problemLecture: LectureTrendStat | null = null;
+  if (lectureTrends.length > 0) {
+    const sortedByLowest = [...lectureTrends].sort((a, b) => {
+      if (a.avgPercent !== b.avgPercent) return a.avgPercent - b.avgPercent;
+      return a.latestPercent - b.latestPercent;
+    });
+    if (sortedByLowest[0].avgPercent < 100) {
+      problemLecture = sortedByLowest[0];
+    }
+  }
+
+  let mostImprovedLecture: LectureTrendStat | null = null;
+  if (ordered.length >= 2 && lectureTrends.length > 0) {
+    const improved = lectureTrends
+      .filter((item) => item.attemptsCount >= 2 && item.delta > 0)
+      .sort((a, b) => b.delta - a.delta);
+    if (improved.length > 0) {
+      mostImprovedLecture = improved[0];
+    }
+  }
+
+  return {
+    totalAttempts: ordered.length,
+    chronological,
+    firstPercent,
+    latestPercent,
+    bestPercent,
+    worstPercent,
+    averagePercent,
+    overallDelta,
+    lastStepDelta,
+    trend,
+    lectureTrends,
+    problemLecture,
+    mostImprovedLecture,
   };
 }
 

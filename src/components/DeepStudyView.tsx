@@ -9,8 +9,10 @@ import {
   Clock,
   Lightbulb,
   RotateCcw,
+  Shield,
   Sparkles,
   Timer,
+  Volume2,
   XCircle,
 } from 'lucide-react';
 import { localizeCourse, localizeQuestion } from '../data/courses/localize';
@@ -21,9 +23,19 @@ import {
   formatClock,
   type LearnerProfile,
 } from '../game/engine';
+import {
+  loadShadowProfile,
+  saveShadowProfile,
+  isQuestionShadowEligible,
+  generateShadowQuestion,
+  type ShadowProfile,
+} from '../game/shadowSystem';
 import { OPTION_LETTERS, UI_COPY, type Language } from '../i18n/translations';
 import { soundEngine } from '../utils/sound';
 import { HighlightedText, SafetySignVisual } from './HighlightedText';
+import { LectureMirror } from './LectureMirror';
+import { LectureVoice } from './LectureVoice';
+import { ShadowQuestionModal } from './ShadowQuestionModal';
 
 export type StudyFilter = LectureId | 'all' | 'bookmarked' | 'weak';
 type FocusTimerOption = 0 | 30 | 45;
@@ -58,6 +70,22 @@ export function DeepStudyView({
   const [sessionAnswered, setSessionAnswered] = useState(0);
   const [lastXpAwarded, setLastXpAwarded] = useState(0);
   const [completed, setCompleted] = useState(false);
+  const [sessionAnswers, setSessionAnswers] = useState<Record<string, number>>({});
+  const [showLectureMirror, setShowLectureMirror] = useState(false);
+  const [showLectureVoice, setShowLectureVoice] = useState(false);
+
+  const [shadowProfile, setShadowProfile] = useState<ShadowProfile>(() => loadShadowProfile());
+  const [showShadowModal, setShowShadowModal] = useState(false);
+
+  const handleCloseShadowModal = (correct: boolean) => {
+    if (!currentQuestion) return;
+    const nextUsed = Array.from(new Set([...shadowProfile.usedShadowQuestionIds, currentQuestion.id]));
+    const nextPoints = correct ? shadowProfile.shadowPoints + 5 : shadowProfile.shadowPoints;
+    const nextProfile = { ...shadowProfile, shadowPoints: nextPoints, usedShadowQuestionIds: nextUsed };
+    setShadowProfile(nextProfile);
+    saveShadowProfile(nextProfile);
+    setShowShadowModal(false);
+  };
 
   // Live session stopwatch + optional per-question focus timer
   const [sessionElapsedSec, setSessionElapsedSec] = useState(0);
@@ -73,6 +101,7 @@ export function DeepStudyView({
   const ForwardArrow = lang === 'en' ? ArrowRight : ArrowLeft;
 
   const localizedCourse = useMemo(() => localizeCourse(course, lang), [course, lang]);
+  const isUnitCourse = course.unitType === 'unit';
 
   const focusTimerOptions: { value: FocusTimerOption; label: string }[] = [
     { value: 0, label: s.openTime },
@@ -148,6 +177,8 @@ export function DeepStudyView({
     setSelectedOption(null);
     setShowHint(false);
     setCompleted(false);
+    setShowLectureMirror(false);
+    setSessionAnswers({});
     setSessionCorrect(0);
     setSessionAnswered(0);
     setSessionStreak(0);
@@ -158,6 +189,10 @@ export function DeepStudyView({
   const handleSelectOption = (optionIndex: number) => {
     if (!currentQuestion || isAnswered) return;
     setSelectedOption(optionIndex);
+    setSessionAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: optionIndex,
+    }));
     const isCorrect = optionIndex === currentQuestion.correctIndex;
     const nextStreak = isCorrect ? sessionStreak + 1 : 0;
     const score = calculateAnswerXp({
@@ -189,6 +224,7 @@ export function DeepStudyView({
     if (currentIndex + 1 >= deck.length) {
       soundEngine.playVictory();
       setCompleted(true);
+      setShowLectureMirror(true);
       return;
     }
     soundEngine.playClick();
@@ -228,7 +264,7 @@ export function DeepStudyView({
   });
 
   const filterTabs: { id: StudyFilter; label: string }[] = [
-    { id: 'all', label: s.allLectures },
+    { id: 'all', label: isUnitCourse ? s.allUnits : s.allLectures },
     ...localizedCourse.lectures.map((l) => ({ id: l.id as StudyFilter, label: l.shortLabel })),
     { id: 'bookmarked', label: `${s.bookmarked} (${profile.bookmarkedIds.length})` },
     { id: 'weak', label: `${s.weak} (${profile.wrongIds.length})` },
@@ -250,7 +286,9 @@ export function DeepStudyView({
               <h1 className="text-xl font-black text-[#0F2942] sm:text-2xl">
                 {s.titlePrefix} · {localizedCourse.title}
               </h1>
-              <p className="text-xs font-medium text-[#46607A]">{s.subtitle}</p>
+              <p className="text-xs font-medium text-[#46607A]">
+                {isUnitCourse ? s.subtitleUnits : s.subtitle}
+              </p>
             </div>
           </div>
 
@@ -349,48 +387,102 @@ export function DeepStudyView({
             onClick={() => switchFilter('all')}
             className="mt-5 rounded-2xl bg-[#142D8C] px-5 py-3 text-sm font-bold text-white hover:bg-[#0F2370]"
           >
-            {s.browseAllBtn}
+            {isUnitCourse ? s.browseAllUnitsBtn : s.browseAllBtn}
           </button>
         </section>
       ) : completed ? (
         /* Completion Card */
-        <section className="artdom-card rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00A884] text-white shadow-md">
-            <Sparkles className="h-8 w-8" aria-hidden="true" />
-          </div>
-          <h2 className="mt-4 text-2xl font-black text-[#0F2942]">{s.completedTitle}</h2>
-          <p className="mt-2 text-sm text-[#334E68] tabular-nums">
-            {s.completedSummaryPrefix} {sessionCorrect} {t.home.ofWord} {sessionAnswered}{' '}
-            {t.home.questionWord} (
-            {sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0}%){' '}
-            {s.completedSummaryDuring}{' '}
-            <span dir="ltr" className="inline-block font-mono font-bold text-[#142D8C]">
-              {formatClock(sessionElapsedSec)}
-            </span>
-            .
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => switchFilter(filter)}
-              className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#00A884] bg-white px-5 py-3 text-sm font-bold text-[#007A65] hover:bg-[#00A884]/10"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>{s.retryStudyBtn}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.playClick();
-                onStartExam();
-              }}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#142D8C] px-6 py-3 text-sm font-bold text-white hover:bg-[#0F2370]"
-            >
-              <span>{s.goToExamBtn}</span>
-              <ForwardArrow className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </section>
+        <>
+          <section className="artdom-card rounded-3xl p-8 text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00A884] text-white shadow-md">
+              <Sparkles className="h-8 w-8" aria-hidden="true" />
+            </div>
+            <h2 className="mt-4 text-2xl font-black text-[#0F2942]">{s.completedTitle}</h2>
+            <p className="mt-2 text-sm text-[#334E68] tabular-nums">
+              {s.completedSummaryPrefix} {sessionCorrect} {t.home.ofWord} {sessionAnswered}{' '}
+              {t.home.questionWord} (
+              {sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0}%){' '}
+              {s.completedSummaryDuring}{' '}
+              <span dir="ltr" className="inline-block font-mono font-bold text-[#142D8C]">
+                {formatClock(sessionElapsedSec)}
+              </span>
+              .
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setShowLectureVoice(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#00A884] to-[#1FA8E0] px-6 py-3 text-sm font-bold text-white shadow-md hover:opacity-95 transition-all"
+              >
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                <span>اسمع ملخصك الصوتي</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setShowLectureMirror(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#00A884] px-6 py-3 text-sm font-bold text-white hover:bg-[#008F72] shadow-md"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span>عرض مرآة المحاضرة (Lecture Mirror)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => switchFilter(filter)}
+                className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#00A884] bg-white px-5 py-3 text-sm font-bold text-[#007A65] hover:bg-[#00A884]/10"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>{s.retryStudyBtn}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  onStartExam();
+                }}
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#142D8C] px-6 py-3 text-sm font-bold text-white hover:bg-[#0F2370]"
+              >
+                <span>{s.goToExamBtn}</span>
+                <ForwardArrow className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+
+          {showLectureVoice && (
+            <div className="mt-6">
+              <LectureVoice
+                courseTitle={localizedCourse.title}
+                correctCount={sessionCorrect}
+                totalCount={sessionAnswered}
+                elapsedSec={sessionElapsedSec}
+                questions={deck}
+                answers={sessionAnswers}
+                lang={lang}
+                onClose={() => setShowLectureVoice(false)}
+              />
+            </div>
+          )}
+
+          {showLectureMirror && (
+            <LectureMirror
+              questions={deck}
+              answers={sessionAnswers}
+              lectureTitle={
+                typeof filter === 'number'
+                  ? localizedCourse.lectures.find((l) => l.id === filter)?.title ?? `محاضرة ${filter}`
+                  : localizedCourse.title
+              }
+              lang={lang}
+              onClose={() => setShowLectureMirror(false)}
+              onRetake={() => switchFilter(filter)}
+            />
+          )}
+        </>
       ) : displayQuestion ? (
         /* Active Question Card */
         <section aria-live="polite" className="artdom-card rounded-3xl p-6 sm:p-7">
@@ -484,7 +576,7 @@ export function DeepStudyView({
                 className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-[#007A65] transition-colors hover:bg-[#00A884]/10 disabled:opacity-45"
               >
                 <Lightbulb className="h-4 w-4" aria-hidden="true" />
-                <span>{s.showHintBtn}</span>
+                <span>{isUnitCourse ? s.showHintUnitBtn : s.showHintBtn}</span>
               </button>
             ) : (
               <div className="rounded-2xl border border-[#00A884]/30 bg-[#00A884]/8 px-4 py-3 text-sm text-[#0F2942]">
@@ -581,6 +673,34 @@ export function DeepStudyView({
                 {s.refPrefix} {displayQuestion.slideRef}
               </p>
             </div>
+          )}
+
+          {/* Shadow Question Trigger & Modal */}
+          {isAnswered &&
+            selectedOption === displayQuestion.correctIndex &&
+            currentQuestion &&
+            isQuestionShadowEligible(currentQuestion.id) &&
+            !shadowProfile.usedShadowQuestionIds.includes(currentQuestion.id) && (
+              <div className="mt-4 flex items-center justify-center animate-fade-in">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    setShowShadowModal(true);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#8E7CC3] bg-gradient-to-r from-[#2A2438] via-[#1F1B2C] to-[#14121C] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition-transform hover:scale-105"
+                >
+                  <Shield className="h-4 w-4 text-[#C99B2E]" aria-hidden="true" />
+                  <span>شوف سؤال الظل</span>
+                </button>
+              </div>
+            )}
+
+          {showShadowModal && currentQuestion && (
+            <ShadowQuestionModal
+              shadowData={generateShadowQuestion(currentQuestion)}
+              onClose={handleCloseShadowModal}
+            />
           )}
 
           {/* Footer Navigation Controls */}

@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background-color: #000000;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style id="artdom-boot-blackout">
+      html,
+      body {
+        background: #000000 !important;
+        background-color: #000000 !important;
+        background-image: none !important;
+      }
+    </style>
     <title>ARTDOM — منصة إبداعية للتعلّم التفاعلي</title>
     <meta
       name="description"
@@ -22,7 +30,19 @@
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body style="background-color: #000000;">
+    <script>
+      (function () {
+        try {
+          if (window.sessionStorage.getItem('artdom_intro_played') === '1') {
+            document.documentElement.style.removeProperty('background-color');
+            document.body.style.removeProperty('background-color');
+            var bootStyle = document.getElementById('artdom-boot-blackout');
+            if (bootStyle) bootStyle.remove();
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

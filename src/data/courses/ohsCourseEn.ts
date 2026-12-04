@@ -70,10 +70,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'According to the comprehensive modern concept, OHS serves as a "protective shield" safeguarding the four elements of production, which are:',
     highlightPhrase: 'four elements of production',
     options: [
-      'Humans, raw and finished materials, machinery and equipment, and the surrounding environment',
-      'Humans, liquid capital, advertising, and administrative buildings',
-      'Equipment, legal contracts, medical insurance, and warehouses only',
-      'Internal workforce only, excluding the environment and equipment',
+      'Humans, raw and finished goods, machinery, and the surrounding environment',
+      'Humans, liquid capital, marketing campaigns, and administrative buildings',
+      'Equipment, legal contracts, medical insurance, and logistics warehouses only',
+      'Internal workforce, organizational charts, payroll budgets, and annual leases',
     ],
     explanation:
       'Slides 10–11 and 47–50 state that modern OHS protects four core elements: humans (inside and outside the facility), raw and produced materials, machinery and equipment, and the surrounding environment (water, air, and soil).',
@@ -86,10 +86,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'How was the traditional (old) concept of occupational health and safety characterized compared to the modern concept?',
     highlightPhrase: 'traditional (old) concept',
     options: [
-      'It was limited to reactive protection and paying financial compensation after injury without studying how to redesign the machine to prevent recurrence',
-      'It relied on proactive scientific planning and risk assessment before launching production lines',
-      'It covered environmental protection, smoke filtration, and wastewater treatment',
-      'It integrated AI and 3D modeling before constructing factories',
+      'Reactive protection and post-injury pay without redesigning machines to stop recurrence',
+      'Proactive scientific planning and formal risk assessment before launching production lines',
+      'Surrounding environmental protection, smoke filtration, and industrial wastewater treatment',
+      'Integrating artificial intelligence and 3D hazard modeling before building major factories',
     ],
     explanation:
       'Per Slide 51, the traditional view focused solely on reactive protection and financial compensation after an injury, without examining how to improve the machine itself to prevent future injuries.',
@@ -102,10 +102,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In the vertical chain (Work Activity → Exposure → Disease), what is the exact difference between Occupational Hygiene and Occupational Medicine?',
     highlightPhrase: 'Occupational Hygiene and Occupational Medicine',
     options: [
-      'Occupational Hygiene addresses the exposure stage through preventive and engineering controls, while Occupational Medicine addresses the disease stage via diagnosis, treatment, and rehabilitation',
-      'Occupational Hygiene handles the disease stage through surgery, while Occupational Medicine designs machines',
-      'Both deal solely with post-retirement financial compensation',
-      'Occupational Medicine prevents exposure before work begins and does not handle diagnosis or treatment',
+      'Hygiene acts preventively at the exposure stage, while Medicine diagnoses and treats disease',
+      'Hygiene treats the disease stage via surgery, while Medicine designs industrial machinery',
+      'Both disciplines deal solely with post-retirement paperwork and financial worker compensation',
+      'Medicine prevents exposure before work begins and never handles clinical diagnosis or rehab',
     ],
     explanation:
       'Slides 14–16 clarify that Occupational Hygiene intervenes at the exposure stage with preventive, organizational, and engineering measures before illness occurs, whereas Occupational Medicine addresses the disease stage through diagnosis, treatment, and rehabilitation.',
@@ -119,8 +119,8 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
     highlightPhrase: 'work-related injury',
     options: [
       'Provided there is no delay or deviation from the normal commuting route',
-      'Only if the employee is driving a company-registered vehicle',
-      'Only if the injury occurs inside the administrative building boundaries',
+      'Only if the employee is driving an official company-registered vehicle',
+      'Only if the injury happens directly inside the administrative building walls',
       'On any route, even if the employee detours for extended personal errands',
     ],
     explanation:
@@ -134,10 +134,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Among the six workplace hazard categories, which group belongs under "Physical Hazards"?',
     highlightPhrase: 'Physical Hazards',
     options: [
-      'Industrial noise, excessive heat, high humidity, radiation, poor lighting, and poor ventilation',
-      'Acids, bases, and reactive chemical gases',
-      'Cranes, gears, presses, and sharp machine edges',
-      'Alteration of stored material properties due to improper storage',
+      'Noise, heat, humidity, radiation, poor lighting, and poor ventilation',
+      'Acids, bases, toxic fumes, and reactive industrial chemical gases',
+      'Cranes, gears, presses, rotating shafts, and sharp machine edges',
+      'Alteration and reaction of stored materials due to improper storage',
     ],
     explanation:
       'Slides 19–21 classify workplace hazards into six types: Fire (fire triangle: fuel + heat + oxygen), Chemical (acids/bases/gases), Physical (noise, heat, humidity, radiation, poor lighting, poor ventilation), Mechanical, Electrical, and Poor Storage.',
@@ -151,9 +151,9 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
     highlightPhrase: 'Occupational Deafness',
     options: [
       '8 hours/day, 6 days/week, for more than 10 years',
-      '4 hours/day, 5 days/week, for 1 year',
-      '8 hours/day, 3 days/week, for 6 months',
-      '10 hours/day for two consecutive weeks only',
+      '4 hours/day, 5 days/week, for more than 1 year',
+      '8 hours/day, 3 days/week, for more than 6 months',
+      '10 hours/day, 7 days/week, for two full weeks only',
     ],
     explanation:
       'Slide 22 defines occupational deafness as the gradual, irreversible loss of hearing efficiency caused by continuous exposure for 8 hours/day, 6 days/week, over more than 10 years to noise exceeding 85 dB.',
@@ -166,10 +166,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Which of the following is classified as an "Indirect Outcome" of operating an OHS system within an organization?',
     highlightPhrase: 'Indirect Outcome',
     options: [
-      'Redirecting funds previously spent on repairing damaged machines toward buying new equipment and expanding operations',
-      'Directly reducing work injuries and occupational diseases among workers',
-      'Rarity of work-related accidents and disasters inside the facility',
-      'Limiting OHS action to paying compensation after an incident',
+      'Redirecting machine repair funds toward new equipment and growth',
+      'Directly lowering workplace injuries and occupational illnesses',
+      'Achieving rarity of severe workplace accidents and plant disasters',
+      'Limiting OHS action to paying cash compensation after an incident',
     ],
     explanation:
       'Slide 24 distinguishes Direct Outcomes (reducing injuries/diseases and rarity of accidents/disasters) from Indirect Outcomes (retaining skilled labor, boosting productivity, higher savings, and redirecting repair funds to purchase new machinery).',
@@ -183,8 +183,8 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
     highlightPhrase: 'Member and Committee Secretary',
     options: [
       'The facility Occupational Safety Supervisor',
-      'The facility physician',
-      'The technical department representative',
+      'The facility Occupational Health Physician',
+      'The technical and engineering representative',
       'The labor union or workers representative',
     ],
     explanation:
@@ -210,8 +210,8 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
     highlightPhrase: 'Father of Industrial Medicine',
     options: [
       'Bernardino Ramazzini',
-      'Hippocrates',
-      'Paracelsus',
+      'Hippocrates of Kos',
+      'Philippus Paracelsus',
       'Georgius Agricola',
     ],
     explanation:
@@ -225,10 +225,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What was the scientific contribution of John Scott Haldane’s 1890 experiments in occupational health history?',
     highlightPhrase: 'Haldane’s 1890 experiments',
     options: [
-      'Establishing the dose-vs-time relationship in toxicology and using canaries in mines for early detection of carbon monoxide',
-      'Inventing the first activated-charcoal lined respirator mask for toxic gases',
-      'Dividing munitions factories into three 8-hour shifts',
-      'Conducting field studies on lead poisoning in paint factories',
+      'Studying toxicology dose-vs-time and using mine canaries to detect CO gas',
+      'Inventing the first activated-charcoal respirator mask for toxic vapors',
+      'Dividing wartime munitions factories into three 8-hour daily work shifts',
+      'Conducting comprehensive field studies on lead poisoning in paint plants',
     ],
     explanation:
       'Slide 39 explains that Haldane established modern toxicology principles (dose vs. time) and introduced mine canaries as an early warning for odorless carbon monoxide (Stenhouse invented the charcoal mask in 1854; Alice Hamilton studied lead in 1910).',
@@ -241,10 +241,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Which modern concepts were introduced by the Health of Munition Workers Committee during WWI (1917) to prevent fatigue and explosions?',
     highlightPhrase: 'Munition Workers Committee during WWI',
     options: [
-      'Ergonomics, occupational psychology, and shift scheduling (three 8-hour shifts with scheduled rest breaks)',
-      'The US OSHA Act and the UK Health and Safety at Work Act',
-      'Mandating CO2 measurements in cotton mills to prevent factory asthma',
-      '3D simulation software to model dust dispersion in cement plants',
+      'Ergonomics, occupational psychology, and three 8-hour work shifts',
+      'The US OSHA statute and the modern UK Health and Safety at Work Act',
+      'Mandating daily CO2 monitoring in cotton mills to prevent asthma',
+      '3D simulation tools to calculate dust dispersion in cement plants',
     ],
     explanation:
       'Slide 41 highlights that the committee pioneered ergonomics, occupational psychology, and shift systems dividing the 24-hour day into three 8-hour shifts with defined rest breaks to prevent exhaustion and accidents.',
@@ -288,10 +288,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In Lecture 2’s financial case ($10,000 single-incident loss vs. $2,500 annual prevention cost), how was the $10,000 incident loss broken down?',
     highlightPhrase: '$10,000 incident loss broken down',
     options: [
-      '$5,000 compensation & treatment + $3,000 damaged goods & 2-hour downtime + $2,000 HR turnover & replacement training ($7,500 net savings)',
-      '$8,000 government fine + $2,000 electricity with no medical costs',
-      '$6,000 building maintenance + $4,000 marketing ads',
-      'All $10,000 spent on a single item: purchasing personal protective equipment',
+      '$5,000 care & pay + $3,000 damage & stop + $2,000 replacement',
+      '$8,000 government fine + $2,000 utility bills with zero care',
+      '$6,000 building repairs + $2,500 ads + $1,500 freight costs',
+      'All $10,000 spent in one line buying personal protective gear',
     ],
     explanation:
       'Slide 9 details the $10,000 incident cost: $5,000 medical/compensation, $3,000 damaged goods and 2-hour production stop, and $2,000 HR hiring/training loss—yielding $7,500 net savings against $2,500 in prevention.',
@@ -304,10 +304,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What is the administrative difference between "Proactive Monitoring" and "Reactive Monitoring" in the HR Manager model answer?',
     highlightPhrase: 'Proactive Monitoring" and "Reactive Monitoring',
     options: [
-      'Proactive monitoring conducts preventive rounds to detect hazards before they happen, while reactive monitoring only logs incidents after they occur',
-      'Reactive monitoring discovers hazards beforehand, while proactive monitoring waits for an injury',
-      'Both simply mean writing an annual financial report at year-end',
-      'Proactive monitoring applies solely to government inspectors and not to HR',
+      'Proactive holds preventive rounds pre-hazard; reactive logs past events',
+      'Reactive discovers hazards beforehand; proactive waits for an injury',
+      'Both simply mean writing one annual safety budget report at year-end',
+      'Proactive applies solely to external state inspectors and never to HR',
     ],
     explanation:
       'Slide 10 emphasizes that proactive monitoring (preventive walkthroughs via a competent person) detects hazards before occurrence and shields employers from penalties, unlike reactive monitoring which only records incidents afterward.',
@@ -320,10 +320,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'How does Lecture 2 distinguish between "Public Safety" and "Health" in the workplace?',
     highlightPhrase: 'Public Safety" and "Health',
     options: [
-      'Public Safety protects against immediate physical harm (fractures, cuts, burns, suffocation), while Health protects against physical and psychological illnesses',
-      'Public Safety addresses mental illness only, while Health protects buildings from fire',
-      'Public Safety applies only to visitors, while Health applies only to executives',
-      'There is no difference; both cover fractures and burns exclusively',
+      'Safety prevents immediate harm like burns; Health prevents physical and mental illness',
+      'Safety prevents chronic mental illness only; Health protects buildings from fire risk',
+      'Safety applies solely to site visitors and vendors; Health applies only to executives',
+      'There is no practical difference; both terms refer strictly to fractures and burns only',
     ],
     explanation:
       'Slide 11 defines Public Safety as protecting human resources from immediate harm (fractures, cuts, burns, suffocation), while Slide 12 defines Health as protection from physical and psychological illnesses caused by work climate or job nature.',
@@ -347,10 +347,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What formula defines a "Competent Person", and what is HR’s practical responsibility toward them?',
     highlightPhrase: 'Competent Person',
     options: [
-      'Combines (Certification + Experience + Skill), and HR’s role is "Recruitment & Verification" of credentials and license renewals',
-      'A theoretical certificate without experience suffices, and HR performs technical engineering inspections itself',
-      'It refers to the government authority such as the Ministry of Labor setting national policy',
-      'Any external elevator contractor regardless of licensing status',
+      'Combines Certification + Experience + Skill; HR handles recruitment and verification',
+      'Requires only a theoretical certificate without experience; HR runs field inspections',
+      'Refers to the official government agency like the Ministry of Labor setting policy',
+      'Means any outside elevator repair vendor regardless of formal training or licenses',
     ],
     explanation:
       'Slide 21 specifies that a Competent Person combines Certification + Experience + Skill, and HR’s role is Recruitment & Verification (checking credentials, renewing authorizations, shielding management), while Slide 20 defines the Competent Institution as a government body like the Ministry of Labor.',
@@ -363,10 +363,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'How does Lecture 2 distinguish between "Hazard", "Risk", and "Risk Assessment"?',
     highlightPhrase: 'Hazard", "Risk", and "Risk Assessment',
     options: [
-      'A Hazard is a source like exposed electrical wires; Risk is the probability of harm; Risk Assessment combines probability with injury severity',
-      'Hazard and Risk are synonyms, and Risk Assessment only calculates daily working hours',
-      'Risk is the exposed wire itself, and Hazard is the annual insurance premium',
-      'Risk Assessment is conducted only after an accident occurs and compensation is paid',
+      'Hazard is the source like live wires; Risk is likelihood; Assessment combines likelihood and severity',
+      'Hazard and Risk are exact synonyms, and Risk Assessment only totals daily employee working hours',
+      'Risk is the exposed electrical wire itself, while Hazard is the annual medical insurance premium',
+      'Risk Assessment is a reactive paperwork step conducted only after an injury and payout occur',
     ],
     explanation:
       'Slides 23, 24, and 27 define Hazard as a condition/act that may cause loss (e.g., exposed wires), Risk as the likelihood of harm (e.g., slipping on an oily floor), and Risk Assessment as evaluating both probability and severity of injury.',
@@ -379,10 +379,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Which of the following is one of the core characteristics of Occupational Health and Safety stated in Lecture 2?',
     highlightPhrase: 'core characteristics of Occupational Health and Safety',
     options: [
-      'It is the responsibility of all employees regardless of rank, requiring coordinated administrative activities to protect both mental and physical capabilities',
-      'It is solely the safety supervisor’s responsibility and does not apply to senior management',
-      'It protects physical/muscular strength only and ignores mental capabilities',
-      'It is executed individually without coordinated administrative policies',
+      'Shared by all employees via coordinated action protecting mental and physical health',
+      'Solely the safety supervisor’s duty without binding senior executive leadership',
+      'Restricted strictly to physical muscular strength while ignoring mental well-being',
+      'Executed individually by personal judgment without unified administrative policies',
     ],
     explanation:
       'Slide 32 states three core characteristics: OHS is the responsibility of all employees at every level, requires coordinated administrative collaboration, and protects humans against threats to both mental and physical (muscular) capabilities.',
@@ -395,10 +395,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Among the five components of an effective Safety Management System (SMS), which element is described as the "cornerstone" of OHS management?',
     highlightPhrase: 'cornerstone',
     options: [
-      'Periodic risk assessment to identify mechanical, electrical, chemical, and environmental sources',
-      'Purchasing complex industrial systems without assessing the facility’s nature',
-      'Eliminating emergency plans and relying solely on theoretical training',
-      'Converting all inspection activities exclusively into paper logs',
+      'Periodic risk assessment identifying mechanical, chemical, and site hazards',
+      'Buying complex, costly factory systems without assessing facility operations',
+      'Eliminating field emergency plans and relying strictly on classroom lectures',
+      'Converting all workplace inspections and audits strictly into manual paper logs',
     ],
     explanation:
       'Slide 35 identifies "Periodic Risk Assessment" as the cornerstone of OHS management, integrated with emergency response plans, continuous training, monitoring systems (ISO 45001), and accident prevention.',
@@ -411,10 +411,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'How does Lecture 2 differentiate the role of Artificial Intelligence (AI) from the Internet of Things (IoT) in modern safety management?',
     highlightPhrase: 'Artificial Intelligence (AI) from the Internet of Things (IoT)',
     options: [
-      'AI analyzes workplace data to detect risk indicators proactively, while IoT provides smart sensors monitoring gas, heat, and pressure in real time linked to instant alarms',
-      'IoT is used solely to print paper regulations, while AI replaces employment contracts',
-      'Both are classified as challenges of weak safety awareness and staff shortages',
-      'AI monitors field pressure and temperature without performing data analysis',
+      'AI analyzes data to predict risks early; IoT links real-time smart sensors to alarms',
+      'IoT is used only to print paper manuals, while AI replaces written labor contracts',
+      'Both are classified as barriers involving weak awareness and shortages of specialists',
+      'AI tracks field pressure and temperature manually without running any data analytics',
     ],
     explanation:
       'Slide 37 details three modern trends: Digital Transformation (replacing paper), AI (analyzing workplace data to predict risk indicators before accidents), and IoT (real-time smart sensors for gas, heat, and pressure tied to immediate alerts).',
@@ -427,10 +427,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In the school "Tailoring by Nature & Scale" case study, HR allocated $12,000 for a tailored system instead of a $40,000 industrial factory system. What was the outcome?',
     highlightPhrase: 'Tailoring by Nature & Scale',
     options: [
-      'Saved $28,000 from the budget while achieving 100% protection for the school’s actual risks',
-      'Saved only $12,000 while leaving 50% of hazards uncovered',
-      'Lost $28,000 due to a three-day school closure',
-      'Increased total annual cost to $52,000',
+      'Saved $28,000 while achieving 100% coverage of actual school risks',
+      'Saved only $12,000 while leaving 50% of school hazards uncovered',
+      'Incurred a $28,000 net loss after closing the school for three days',
+      'Raised the total annual safety budget to $52,000 in the first year',
     ],
     explanation:
       'Slide 41 compares a $40,000 industrial system against a $12,000 tailored school/training-center system (fire alarms, lab/yard safety, first aid, staff training), saving $28,000 with 100% relevant risk coverage.',
@@ -443,10 +443,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What is the correct sequence of the five core elements in the ILO-OSH 2001 continuous improvement cycle?',
     highlightPhrase: 'five core elements in the ILO-OSH 2001',
     options: [
-      'Policy → Organizing → Planning & Implementation → Evaluation → Action for Improvement',
-      'Planning & Implementation → Policy → Evaluation → Organizing → Action for Improvement',
-      'Evaluation → Organizing → Policy → Action for Improvement → Planning',
-      'Action for Improvement → Policy → Evaluation → Organizing → Implementation',
+      'Policy → Organizing → Planning & Implementation → Evaluation → Improvement',
+      'Planning & Implementation → Policy → Evaluation → Organizing → Improvement',
+      'Evaluation → Organizing → Policy → Improvement → Planning & Implementation',
+      'Improvement → Policy → Evaluation → Organizing → Planning & Implementation',
     ],
     explanation:
       'Slides 42–43 present the five sequential elements: Policy (with worker participation), Organizing (with documentation), Planning & Implementation, Evaluation, and Action for Improvement.',
@@ -459,10 +459,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Under "Planning & Implementation" in ILO-OSH 2001, what must an organization start with before building an action plan specifying "by whom, and when"?',
     highlightPhrase: 'specifying "by whom, and when"',
     options: [
-      'An Initial Review conducted by competent persons in consultation with workers to identify laws and anticipate hazards',
-      'Issuing immediate fines to workers before assessing existing conditions',
-      'Revoking workers’ right to access workplace and health monitoring records',
-      'Waiting until a government inspector issues a citation',
+      'An Initial Review with specialists and workers mapping laws and risks',
+      'Issuing immediate financial fines to staff before assessing conditions',
+      'Revoking worker access to workplace environment and health records',
+      'Waiting passively until a government inspector issues a formal fine',
     ],
     explanation:
       'Slides 46–47 explain that Planning & Implementation starts with an "Initial Review" carried out by competent persons in consultation with workers, followed by setting measurable objectives, plans (who & when), metrics, and resources.',
@@ -475,10 +475,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Under international labor standards, who are the "Tripartite" social partners, and what is HR’s role regarding labor inspection?',
     highlightPhrase: 'Tripartite" social partners',
     options: [
-      'Tripartite means (Unions + Employers + Government), and HR’s role is "Proactive Compliance" via regular internal audits',
-      'Tripartite means (Suppliers + Customers + Banks), and HR’s role is postponing inspections',
-      'Tripartite means (Manager + Accountant + Marketer), and HR eliminates advisory committees',
-      'Tripartite includes only the government and workers without employers',
+      'Unions + Employers + Government; HR ensures proactive internal audits',
+      'Suppliers + Customers + Banks; HR postpones official inspection visits',
+      'Manager + Accountant + Marketer; HR abolishes joint advisory boards',
+      'Government and workers without employers; HR awaits penalty notices',
     ],
     explanation:
       'Slides 53 and 55 explain that HR’s inspection role is "Proactive Compliance" through periodic internal audits, while social partnerships manage tripartite relations (unions + employers + government) to avoid disputes and strikes.',
@@ -491,10 +491,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Human error accounts for over 80% of incidents. In the behavior modification case ($8,000 investment saving $22,000/year), what were the incident reduction rate and net financial savings?',
     highlightPhrase: 'behavior modification',
     options: [
-      'Human-error incidents dropped by 85% with net financial savings of $14,000',
-      'Human-error incidents dropped by 20% with net savings of $30,000',
-      'Incidents dropped by 50% with net savings of $8,000',
-      'Incident rates and costs remained unchanged',
+      'Human-error incidents dropped 85% with $14,000 in net annual savings',
+      'Human-error incidents dropped 20% with $30,000 in net annual savings',
+      'Human-error incidents dropped 50% with $8,000 in net annual savings',
+      'Human-error incident rates and annual costs stayed totally unchanged',
     ],
     explanation:
       'Slides 56–57 show that human errors exceed 80% of accidents, and HR investing $8,000 in workshops and safety rewards cut human-error incidents by 85% and saved $22,000/year—yielding $14,000 net savings.',
@@ -511,10 +511,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'The earliest safety laws emerged during the Industrial Revolution (such as UK "Factory Acts"). What is the HR officer’s executive mission today?',
     highlightPhrase: 'Factory Acts',
     options: [
-      'Translating legislation into clear behavioral rules inside the "Employee Handbook", updating it periodically, and documenting mandatory training',
-      'Leaving employees to read government statutes themselves without updating the Employee Handbook',
-      'Limiting legislative training strictly to executives and excluding staff',
-      'Relying on verbal instructions without maintaining a compliance log',
+      'Translating laws into the Employee Handbook, updating it, and logging training',
+      'Leaving workers to read state statutes alone without updating the handbook',
+      'Restricting statutory safety training strictly to executives without staff',
+      'Relying on daily verbal instructions without logging regulatory compliance',
     ],
     explanation:
       'Slides 9–11 note that safety law began with the UK Factory Acts, and HR’s operational task is translating laws into the Employee Handbook, updating it periodically, and documenting training (saving over $40,000 and $50,000/year in the lecture examples).',
@@ -527,10 +527,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What are the key defining characteristics of the international OHS standard ISO 45001 presented in Lecture 3?',
     highlightPhrase: 'ISO 45001',
     options: [
-      'A unified global system applicable to organizations of all sizes, boosting organizational resilience via proactive prevention and continuous improvement',
-      'A local standard restricted solely to heavy industrial plants and inapplicable to small businesses',
-      'A system focused exclusively on waste and environmental emissions without worker safety',
-      'A reactive fine schedule applied only after major disasters occur',
+      'A unified global system for all company sizes driving proactive prevention',
+      'A local standard restricted to heavy plants and inapplicable to small firms',
+      'An environmental standard covering waste emissions without worker safety',
+      'A strict reactive fine schedule applied only after major plant disasters',
     ],
     explanation:
       'Slide 13 explains that ISO 45001 reduces workplace accidents as a unified global standard for companies of any size, enhancing resilience, proactive hazard prevention, legal compliance, and loss reduction.',
@@ -543,10 +543,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'ISO 14001 governs Environmental Management Systems. What are its five core management elements shown in Lecture 3?',
     highlightPhrase: 'ISO 14001',
     options: [
-      'Environmental Policy, Environmental Plan, Plan Implementation, Monitoring & Corrective Actions, and Management Review',
+      'Policy, Plan, Implementation, Monitoring & Correction, Management Review',
       'Recruitment, Compensation, Evacuation, Energy Lockout, and Onboarding',
-      'Anticipation, Recognition, Evaluation, Control, and Proper Storage',
-      'Introduction, Body, Conclusion, First Draft, and Legal Review',
+      'Anticipation, Field Recognition, Evaluation, Control, and Proper Storage',
+      'Introduction, Main Body, Conclusion, First Draft, and Legal Proofreading',
     ],
     explanation:
       'Slide 14 lists the five core elements of ISO 14001: Environmental Policy, Environmental Plan, Plan Implementation, Monitoring & Corrective Actions, and Management Review.',
@@ -559,10 +559,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In Lecture 3’s university case study, arbitrary transfer of 15 staff caused $85,000/year in losses. How did the Joint Safety Committee resolve the crisis?',
     highlightPhrase: 'Joint Safety Committee',
     options: [
-      'Implemented a "Part-time Allocation" model with an $8,000 investment, cutting stress by 80% and saving $77,000 net per year',
-      'Terminated 15 additional employees to cut payroll',
-      'Shut down the College of Education and Central Library completely',
-      'Spent an extra $85,000 without involving employee representatives',
+      'Applied Part-time Allocation for $8,000, cutting stress 80% and saving $77,000',
+      'Terminated 15 additional administrative staff to reduce annual payroll costs',
+      'Closed the College of Education and Central Library and moved services offsite',
+      'Spent $85,000 on emergency bonuses without consulting employee representatives',
     ],
     explanation:
       'Slides 16–17 show that top-down transfers spiked sick leave and stress by 40% ($85,000 loss). Activating the Joint Safety Committee with Part-time Allocation and 3 temporary library staff ($8,000) slashed stress by 80% and saved $77,000 net annually.',
@@ -575,10 +575,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What is the official OSHA-linked compliance document managed by HR in Lecture 3?',
     highlightPhrase: 'official OSHA-linked compliance document',
     options: [
-      'OSHA Compliance & Regulatory Inspection Log (covering regulations list, periodic inspections like LOTO, non-compliance tracking, and financial risks)',
-      'Student classroom attendance log',
-      'Chemical Material Safety Data Sheet issued solely by manufacturers',
-      'Quarterly company sales and profit report',
+      'OSHA Compliance & Regulatory Inspection and Fine Tracking Log',
+      'Daily student classroom and laboratory attendance tracking log',
+      'Chemical Material Safety Data Sheet issued strictly by vendors',
+      'Quarterly company sales and operating profit report by Finance',
     ],
     explanation:
       'Slide 21 names the formal document "OSHA Compliance & Regulatory Inspection Log", covering four essentials: regulatory checklist, periodic inspections such as LOTO, non-compliance tracking, and pre-inspection risk reports.',
@@ -602,10 +602,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What core principle underpins the UK Health and Safety Executive (HSE) model, and which record does HR keep as legal proof?',
     highlightPhrase: 'UK Health and Safety Executive (HSE)',
     options: [
-      'Flexible, risk-assessment-based rules following "Reasonably Practicable" measures and proving "Due Diligence" via the Risk Assessment Record',
-      'Rigid fixed penalty lists that do not require conducting risk assessments',
-      'Transferring all staff administratively without consulting committees',
-      'Removing job descriptions when relocating employees to new work sites',
+      'Flexible "Reasonably Practicable" rules and proving Due Diligence via risk logs',
+      'Rigid fixed penalty lists enforced automatically without conducting risk studies',
+      'Reassigning all employees across departments without consulting safety boards',
+      'Eliminating written job descriptions whenever workers move to new work sites',
     ],
     explanation:
       'Slides 25–27 explain that the UK HSE model relies on flexible legislation, risk assessment, proportionality ("Reasonably Practicable"), and HR preserving the Risk Assessment Record to prove "Due Diligence".',
@@ -618,10 +618,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What distinguishes the National Association of Safety Professionals (NASP / internationally IASP) and its certifications in business management?',
     highlightPhrase: 'National Association of Safety Professionals (NASP',
     options: [
-      'US-based, accredited by the UN and US Dept. of Veterans Affairs, offers Train-the-Trainer programs, and its standards are prerequisites for international tenders in oil, construction, and logistics',
-      'A local European agency that bars companies from international tenders',
-      'Produces safety signboards only without training or consulting programs',
-      'Requires business managers to personally repair heavy machinery instead of understanding standards',
+      'US-based, UN-accredited, offers Train-the-Trainer, and qualifies global bids',
+      'A local European agency that bars industrial firms from international tenders',
+      'A technical bureau issuing only safety signs without training or consulting',
+      'Requires managers to repair heavy machinery personally instead of knowing rules',
     ],
     explanation:
       'Slides 28–31 note that NASP (IASP internationally) is US-based, accredited by the UN and US Dept. of Veterans Affairs, delivers Train-the-Trainer courses, and high-risk sectors (oil, construction, logistics) require standardized safety certifications to bid on tenders.',
@@ -645,10 +645,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What is the operational rule of OHSAS 18001, and what is HR’s role regarding "Near-misses" and "KPIs"?',
     highlightPhrase: 'OHSAS 18001',
     options: [
-      'It defines "What" must be controlled without dictating "How" to design it; HR maintains a Near-misses log and links safety to KPIs',
-      'It imposes one rigid "How" template preventing adaptation between factories, universities, and hospitals',
-      'It prohibits reporting Near-misses and separates safety from annual performance KPIs',
-      'It applies exclusively to hospitals and not universities or factories',
+      'Sets "What" without forcing "How"; HR logs Near-misses and ties safety to KPIs',
+      'Forces one rigid "How" template preventing adaptation across sites and sectors',
+      'Bans Near-miss reporting and separates safety metrics from annual appraisals',
+      'Applies strictly to hospitals and medical clinics without plants or campuses',
     ],
     explanation:
       'Slides 34–37 explain that OHSAS 18001 specifies "What" without forcing "How" for full flexibility; HR owns the handbook, competency records, Near-misses log, and KPI integration (cutting university accidents by 75% and saving $375,000/year in the example).',
@@ -661,10 +661,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Which of the following is among the duties of Occupational Health and Safety officers listed on Slide 38?',
     highlightPhrase: 'duties of Occupational Health and Safety officers',
     options: [
-      'Delivering training in an understandable language, regular inspections, accident investigations, and maintaining accurate incident statistics',
-      'Concealing workplace accident statistics from OSHA and withholding injury reports',
-      'Leaving PPE selection completely up to workers without supervision',
-      'Inspecting the workplace only once upon initial opening',
+      'Clear-language training, regular inspections, investigations, and statistics',
+      'Concealing workplace accident data from OSHA and withholding injury reports',
+      'Leaving personal protective gear selection to each worker without oversight',
+      'Conducting a single workplace inspection only during initial site opening',
     ],
     explanation:
       'Slide 38 lists ten officer duties including providing hazard-free workplaces, OSHA compliance and injury reporting, understandable-language training, regular inspections, accident investigation, PPE oversight, and accurate statistics.',
@@ -677,10 +677,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Which of the following belongs under "Worker Rights" rather than "Worker Responsibilities"?',
     highlightPhrase: 'Worker Rights',
     options: [
-      'Having a safe workplace, submitting safety feedback, receiving hazard training, and participating in safety inspections',
-      'Following safety instructions and guidelines without negligence',
-      'Wearing personal protective equipment (PPE) for every required task',
-      'Reporting hazard sources to the employer or supervisor to prevent accidents',
+      'A safe workplace, giving feedback, receiving training, and inspection roles',
+      'Following all given safety rules and instructions strictly without neglect',
+      'Wearing appropriate personal protective gear daily for every assigned task',
+      'Reporting workplace hazards to employers or supervisors to prevent accidents',
     ],
     explanation:
       'Slides 39–40 separate Worker Responsibilities (following instructions, exercising caution, wearing PPE, reporting hazards) from their four Rights (safe workplace, submitting feedback, receiving training, and participating in inspections).',
@@ -693,10 +693,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In the global four-color safety sign system (Yellow, Red, Green, Blue), what do Blue and Yellow signify respectively?',
     highlightPhrase: 'Blue and Yellow',
     options: [
-      'Blue denotes mandatory compliance (e.g., wearing PPE and restricted areas), while Yellow denotes warning of potential hazards (e.g., cranes and high voltage)',
-      'Blue denotes emergency exits and assembly points, while Yellow denotes firefighting gear and no-smoking',
-      'Blue warns of fire, while Yellow marks first aid exclusively',
-      'Both are reserved solely for no-smoking and fire extinguisher locations',
+      'Blue denotes mandatory rules like PPE; Yellow warns of potential hazards',
+      'Blue marks emergency exits and assembly; Yellow marks firefighting gear',
+      'Blue warns immediately of fire hazards; Yellow marks first-aid stations',
+      'Both colors are reserved exclusively for no-smoking and extinguishers',
     ],
     explanation:
       'Slide 45 summarizes the four colors: Yellow (Warning: cranes/high voltage), Red (Danger, prohibition & firefighting: no smoking/extinguishers), Green (Emergency & guidance: exits, assembly point, first aid), and Blue (Mandatory compliance: PPE & restricted zones).',
@@ -724,10 +724,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'How does Lecture 4 distinguish between a "Document" and a "Report"?',
     highlightPhrase: 'Document" and a "Report',
     options: [
-      'A Document is an electronic or written record of evidence, photos, tables, or presentations kept for reference, whereas a Report is a written scientific/technical document describing or analyzing an incident/problem with recommendations',
-      'A Document is used only for verbal reports, while a Report consists strictly of photographs',
-      'Unlike a Document, a Report never includes proposals or recommendations',
-      'A Document cannot be electronic and is never kept as a reference',
+      'A Document stores reference records and photos; a Report analyzes events with advice',
+      'A Document is used strictly for brief verbal talks; a Report contains photos only',
+      'Unlike an operational Document, a Report never includes proposals or corrective advice',
+      'A Document cannot be stored digitally and never serves as a legal or admin reference',
     ],
     explanation:
       'Slide 8 defines a Document as an electronic or written record of evidence, images, tables, drawings, or presentations kept for reference, whereas a Report is a written scientific/technical document analyzing an emergency or problem with solutions and recommendations.',
@@ -740,10 +740,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What are the five administrative components required in a comprehensive Periodic Safety Inspection Report template?',
     highlightPhrase: 'Periodic Safety Inspection Report template',
     options: [
-      'Inspection details, emergency exits & alarm evaluation, PPE compliance measurement, risk level classification, and a time-bound corrective action plan',
-      'Supplier names, employee salaries, vacation hours, and electricity bills only',
-      'Exterior building photos, company logo, and customer reviews only',
-      'Monthly sales summary and advertising budget only',
+      'Inspection data, exits & alarms, PPE compliance, risk rating, corrective plan',
+      'Supplier names, employee salaries, vacation hours, and water/power bills only',
+      'Exterior site photos, brand logos, customer reviews, and social media ratings',
+      'Monthly sales summaries, ad budgets, freight expenses, and operating margins',
     ],
     explanation:
       'Slide 9 outlines the audit structure: inspection data, evaluating emergency exits and alarm systems, measuring worker PPE compliance, rating risk severity, and a corrective action plan with a completion schedule.',
@@ -756,10 +756,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Among HR’s four operational documents, which one serves as "visual maps" illustrating safe evacuation routes and hazard zones?',
     highlightPhrase: 'visual maps',
     options: [
-      'Layouts & Drawings',
-      'Bill of Materials (BOM)',
-      'Environmental Impact Assessment (EIA)',
-      'Feasibility Report',
+      'Layouts & Drawings (Visual Maps)',
+      'Bill of Materials (BOM Sheet)',
+      'Environmental Assessment (EIA)',
+      'Financial Feasibility Report',
     ],
     explanation:
       'Slides 11 and 13 explain that Layouts & Drawings serve as visual maps showing evacuation routes, hazard zones, and safety responsibilities (such as simplified floor maps posted in universities and hospitals).',
@@ -772,10 +772,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What are the administrative roles of the Bill of Materials (BOM) and Technical Documentation (operating manuals & incident logs)?',
     highlightPhrase: 'Bill of Materials (BOM)',
     options: [
-      'BOM is a financial planning tool for approving PPE budgets and comparing vendors, while Technical Documentation yields SOPs for training and incident Troubleshooting',
-      'BOM is used for criminal investigations, and Technical Documentation is used strictly for tax filing',
-      'Both are dedicated solely to drawing fire exit floor plans',
-      'BOM replaces ISO 45001 certification in factories and hospitals',
+      'BOM plans PPE budgets and vendors; manuals yield SOPs and incident troubleshooting',
+      'BOM is used strictly for criminal probes; manuals serve solely for annual tax filings',
+      'Both documents are dedicated exclusively to drawing fire exits and extinguisher maps',
+      'BOM legally replaces ISO 45001 certification across factories, hospitals, and campuses',
     ],
     explanation:
       'Slides 12 and 14 specify that BOM defines quantities, costs, and vendor details (e.g., procuring 1,000 helmets and safety shoes at optimal quality and cost), while Technical Documentation provides SOPs for onboarding and rapid incident troubleshooting.',
@@ -788,10 +788,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Who prepares the Material Safety Data Sheet (MSDS), and how does HR use its "Physical Properties" and "Flammability" sections?',
     highlightPhrase: 'Material Safety Data Sheet (MSDS)',
     options: [
-      'Prepared by the chemical’s manufacturer; Physical Properties guide storage/ventilation budgets, and Flammability determines the right fire extinguisher type (powder or foam)',
-      'Prepared by new hires; used only to pick uniform colors',
-      'Prepared by the sales team; omits fire and ventilation data',
-      'Prepared by a labor court only after a poisoning incident occurs',
+      'By the manufacturer; guides storage, ventilation, and fire extinguisher choice',
+      'By new hires; used strictly to select official uniform colors and staff sizes',
+      'By the sales team; omits technical data on flammability, storage, or ventilation',
+      'By a labor court; issued only after a chemical poisoning incident occurs onsite',
     ],
     explanation:
       'Slides 15–16 explain that the manufacturer authors the MSDS; HR uses Physical Properties for warehouse/ventilation budgets, Health Hazards for periodic medical checkups, and Flammability to select suitable fire extinguishers (powder or foam).',
@@ -804,10 +804,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In Lecture 4’s practical MSDS examples, how do the "First Aid" section in university labs and the "Storage" section in large restaurants protect people?',
     highlightPhrase: 'university labs and the "Storage" section in large restaurants',
     options: [
-      'In university labs it ensures proper action (giving water instead of inducing vomiting upon hazardous ingestion), and in restaurants it prevents storing sanitizers next to food to avoid food poisoning',
-      'In university labs it always mandates immediate vomiting, and in restaurants it allows storing sanitizers with dry food',
-      'In university labs it prices lab equipment, and in restaurants it designs menus',
-      'MSDS applies only to steel plants and never to restaurants or university labs',
+      'Labs give water not vomiting on ingestion; restaurants separate sanitizers from food',
+      'Labs always mandate immediate vomiting; restaurants store sanitizers with dry food',
+      'Labs use it to price analytical devices; restaurants use it to plan daily food menus',
+      'MSDS applies strictly to heavy steel mills and never to restaurants or campus labs',
     ],
     explanation:
       'Slide 17 illustrates three sectors: heavy manufacturing (Health Hazards for acid-resistant goggles/gloves), major restaurants (Storage rules separating sanitizers from food), and university labs (First Aid giving water rather than inducing vomiting).',
@@ -822,7 +822,7 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
     options: [
       'Incident & Injury Reports',
       'Progress & KPI Reports',
-      'Technical Specification Reports',
+      'Technical Spec Reports',
       'Training Case Studies',
     ],
     explanation:
@@ -836,10 +836,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In the comprehensive "Factory Gas Leak Crisis" example, which report did HR use to secure budget approval from Finance, and which proved to regulators that the surrounding environment was uncontaminated?',
     highlightPhrase: 'Factory Gas Leak Crisis',
     options: [
-      'Feasibility Report (ROI) for funding/budget, and Environmental Impact Assessment (EIA) to prove zero external pollution and protect brand reputation',
-      'Progress Report (KPIs) for funding, and Case Study to prove clean outdoor air',
-      'SOP manuals for funding, and Technical Specifications to prove environmental safety',
-      'Only an Incident Report without needing any other reports',
+      'Feasibility Report (ROI) for funding, and EIA Report to prove clean surroundings',
+      'Progress Report (KPIs) for funding, and Case Study to prove outdoor air purity',
+      'SOP manuals for funding, and Technical Specifications to prove zero pollution',
+      'Incident Report alone for funding and ecology without needing any other reports',
     ],
     explanation:
       'Slide 25 maps all 7 reports in the gas leak crisis: (1) Incident for legal protection, (2) Specifications for updated PPE, (3) Feasibility (ROI) for funding, (4) SOPs for staff sign-off, (5) EIA proving no external pollution, (6) Progress KPIs showing a 40% drop in absence after 6 months, and (7) Case Study for onboarding.',
@@ -852,10 +852,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'Within the three elements of a report (Introduction, Body, Conclusion), where does HR place incident facts, witness statements, and Root Cause Analysis?',
     highlightPhrase: 'Root Cause Analysis',
     options: [
-      'Body / Subject',
-      'Introduction (which contains the executive summary only)',
-      'Conclusion (reserved for recommendations and strategic decisions)',
-      'The outer cover page only',
+      'Body / Subject (presenting core facts and root analysis)',
+      'Introduction (containing only the brief executive summary)',
+      'Conclusion (reserved for recommendations and decisions)',
+      'Outer cover page (showing title and author metadata only)',
     ],
     explanation:
       'Slides 26–29 map the three report sections for HR: Introduction (executive summary), Body/Subject (incident facts, witness testimonies, Root Cause Analysis, and handbook/PPE compliance), and Conclusion (recommendations and strategic decisions).',
@@ -868,10 +868,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In Step 2 of the six report-writing steps (Defining Strategic Purpose), what is the difference between Informational and Interpretive reports?',
     highlightPhrase: 'Informational and Interpretive reports',
     options: [
-      'Informational reports state facts only (such as routine inspections), while Interpretive reports analyze data and provide recommendations to adjust policies or take corrective action',
-      'Informational reports give financial advice only, while Interpretive reports list raw facts without analysis',
-      'Both rely on memory weeks after an event without field notes',
-      'Interpretive reports are written solely for new hires and Informational reports only for courts',
+      'Informational states facts only; Interpretive analyzes data and recommends action',
+      'Informational gives financial advice only; Interpretive lists raw facts unanalyzed',
+      'Both rely strictly on personal memory weeks later without taking live field notes',
+      'Interpretive is written strictly for new hires and Informational solely for courts',
     ],
     explanation:
       'Slide 30 explains that Step 1 is real-time documentation without relying on memory, and Step 2 defines the goal: Informational (facts only) vs. Interpretive (analyzing data and recommending policy updates or corrective actions).',
@@ -884,10 +884,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'According to Steps 3 and 4 of report writing, which section is "the most important section for senior management", and how should language differ for financial leaders vs. the company physician?',
     highlightPhrase: 'most important section for senior management',
     options: [
-      'The Executive Summary is most important; financial leaders are addressed with numbers and costs without technical jargon, while the company physician receives precise medical details',
-      'The Background is most important; financial leaders are addressed with complex chemical and medical formulas',
-      'Conclusions are omitted for the CFO and only raw data is shared',
-      'The same complex medical terminology is used for all audiences without adaptation',
+      'Executive Summary; numbers/costs for finance leaders, medical details for doctor',
+      'Background section; complex chemical and medical equations for financial leaders',
+      'Conclusions are omitted for the CFO and only unedited raw field logs are shared',
+      'Identical dense clinical jargon is used across every audience without adaptation',
     ],
     explanation:
       'Slides 31–32 emphasize tailoring tone to the reader (numbers and costs for financial leaders; exact medical details for the company doctor) and structuring the report around the Executive Summary (vital for executives), Background, Findings (objective facts), and Conclusions.',
@@ -911,10 +911,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'In the "Packaging Area Slip" case study (3 injuries costing $5,000 vs. a $2,000 anti-slip flooring recommendation), what evidence-backed facts appeared in the Findings section?',
     highlightPhrase: 'Findings section',
     options: [
-      'CCTV cameras confirmed continuous water leakage from the cooling machine, and logs showed 40% of workers were not wearing approved safety shoes',
-      'A week-long total power outage caused by improper storage',
-      'A toxic gas leak that forced 1,000 students to evacuate in 3 minutes',
-      'Zero water leakage with 100% worker compliance in wearing safety shoes',
+      'CCTV showed continuous cooling-unit leaks and logs showed 40% lacked safety shoes',
+      'A week-long total plant power outage caused strictly by improper material storage',
+      'A toxic industrial gas leak forcing 1,000 students and staff to evacuate in 3 min',
+      'Zero floor water leakage with 100% worker compliance wearing approved safety shoes',
     ],
     explanation:
       'Slides 35–36 detail the interpretive report to the CFO/CEO: 3 injuries ($5,000) vs. $2,000 anti-slip flooring (2-month ROI payback), with Findings proving via CCTV continuous cooling-machine water leaks and logs showing 40% lacked approved safety shoes.',
@@ -927,10 +927,10 @@ export const OHS_QUESTIONS_EN: Record<string, QuestionTranslation> = {
       'What are the four strategic pillars illustrating the importance of administrative OHS documentation in corporate governance?',
     highlightPhrase: 'four strategic pillars',
     options: [
-      'Legal Shield (Compliance), Decision Support & KPIs, Standardization (Operational Constitution), and Business Continuity & Knowledge Transfer (Onboarding)',
-      'Increasing paperwork, slowing audits, relying on personal guesswork, and hiding metrics',
-      'Commercial promotion, cutting training, eliminating rules, and relying on memory',
-      'Keeping attendance sheets only without documenting incidents or policies',
+      'Legal Shield, Decision & KPI Support, Standardization, and Business Continuity',
+      'Increasing paperwork, slowing audits, relying on guesswork, and hiding metrics',
+      'Commercial ads, cutting field training, dropping rules, and relying on memory',
+      'Keeping daily attendance sheets alone without logging incidents or procedures',
     ],
     explanation:
       'Slide 37 concludes Lecture 4 with the four pillars of administrative documentation: (1) Legal Shield/Compliance, (2) Decision Support & KPI evaluation, (3) Standardization as an operational constitution, and (4) Business Continuity & Knowledge Transfer across leadership changes.',

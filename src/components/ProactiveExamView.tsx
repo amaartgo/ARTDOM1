@@ -20,14 +20,17 @@ import {
   EXAM_PASS_THRESHOLD,
   formatClock,
   type ExamDiagnosticReport,
+  type ExamRecord,
 } from '../game/engine';
 import { OPTION_LETTERS, UI_COPY, type Language } from '../i18n/translations';
 import { soundEngine } from '../utils/sound';
+import { ExamHistoryDropdown } from './ExamHistoryDropdown';
 import { HighlightedText, SafetySignVisual } from './HighlightedText';
 
 interface ProactiveExamViewProps {
   course: CourseModule;
   seenIds: readonly string[];
+  examHistory: readonly ExamRecord[];
   autoStart?: boolean;
   seed?: number;
   onRecordSeenIds: (ids: string[]) => void;
@@ -46,6 +49,7 @@ const EXAM_DURATION_CHOICES = [10, 15, 20] as const;
 export function ProactiveExamView({
   course,
   seenIds,
+  examHistory,
   autoStart = false,
   seed,
   onRecordSeenIds,
@@ -73,6 +77,9 @@ export function ProactiveExamView({
   const BackArrow = lang === 'en' ? ArrowLeft : ArrowRight;
   const ForwardArrow = lang === 'en' ? ArrowRight : ArrowLeft;
   const localizedCourse = useMemo(() => localizeCourse(course, lang), [course, lang]);
+  const isUnitCourse = course.unitType === 'unit';
+  const perUnit = course.examPerLecture ?? 5;
+  const totalPerExam = course.lectures.length * perUnit;
 
   const seenSet = new Set(seenIds);
   const remainingUnseenCount = course.questions.filter((q) => !seenSet.has(q.id)).length;
@@ -81,7 +88,7 @@ export function ProactiveExamView({
     (mins: number = durationMinutes) => {
       soundEngine.playClick();
       const examDeck = buildBalancedExam({
-        perLecture: 5,
+        perLecture: perUnit,
         seed,
         seenIds,
         course,
@@ -99,7 +106,7 @@ export function ProactiveExamView({
       setReviewFilter('all');
       setPhase('running');
     },
-    [course, durationMinutes, onRecordSeenIds, seed, seenIds],
+    [course, durationMinutes, onRecordSeenIds, perUnit, seed, seenIds],
   );
 
   useEffect(() => {
@@ -154,7 +161,6 @@ export function ProactiveExamView({
   };
 
   if (phase === 'briefing') {
-    const totalPerExam = course.lectures.length * 5;
     return (
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <section className="artdom-card rounded-3xl p-6 sm:p-9">
@@ -166,7 +172,7 @@ export function ProactiveExamView({
               <div>
                 <h1 className="text-2xl font-black text-[#0F2942]">{e.title}</h1>
                 <p className="text-xs font-medium text-[#46607A]">
-                  {localizedCourse.title} · {e.subtitleSuffix}
+                  {localizedCourse.title} · {isUnitCourse ? e.subtitleUnitsSuffix : e.subtitleSuffix}
                 </p>
               </div>
             </div>
@@ -190,7 +196,9 @@ export function ProactiveExamView({
               <dd className="mt-1 text-xl font-black text-[#0F2942] tabular-nums">
                 <span className="font-mono">{totalPerExam}</span> {e.questionsUnit}
               </dd>
-              <p className="text-[11px] text-[#46607A]">{e.fivePerLecture}</p>
+              <p className="text-[11px] text-[#46607A]">
+                {perUnit} {isUnitCourse ? e.perUnitUnit : e.perLectureUnit}
+              </p>
             </div>
             <div>
               <dt className="text-xs text-[#46607A]">{e.durationLabel}</dt>
@@ -246,7 +254,9 @@ export function ProactiveExamView({
                   <span>
                     {l.shortLabel}: {l.title}
                   </span>
-                  <span className="shrink-0 font-bold text-[#007A65]">{e.fiveQs}</span>
+                  <span className="shrink-0 font-bold text-[#007A65] tabular-nums">
+                    {perUnit} {e.questionsPluralShort}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -263,6 +273,17 @@ export function ProactiveExamView({
             </button>
           </div>
         </section>
+
+        {examHistory.length > 0 && (
+          <div className="mt-6">
+            <ExamHistoryDropdown
+              course={course}
+              examHistory={examHistory}
+              lang={lang}
+              onStudyLecture={onStudyLecture}
+            />
+          </div>
+        )}
       </div>
     );
   }
@@ -325,7 +346,10 @@ export function ProactiveExamView({
                   >
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                     <span>
-                      {e.reviewWeakestPrefix} {report.weakestLectureId} {e.reviewWeakestSuffix}
+                      {e.reviewWeakestPrefix}{' '}
+                      {localizedCourse.lectures.find((l) => l.id === report.weakestLectureId)
+                        ?.shortLabel ?? `${e.lectureWord} ${report.weakestLectureId}`}{' '}
+                      {e.reviewWeakestSuffix}
                     </span>
                   </button>
                 )}
@@ -373,10 +397,20 @@ export function ProactiveExamView({
           </div>
         </section>
 
+        {/* Cross-Attempt Exam History & Progress Comparison Dropdown */}
+        {examHistory.length > 0 && (
+          <ExamHistoryDropdown
+            course={course}
+            examHistory={examHistory}
+            lang={lang}
+            onStudyLecture={onStudyLecture}
+          />
+        )}
+
         {/* Per-Lecture Diagnostic Breakdown */}
         <section aria-labelledby="diag-heading" className="artdom-card rounded-3xl p-6 sm:p-8">
           <h2 id="diag-heading" className="text-xl font-extrabold text-[#0F2942]">
-            {e.diagHeading}
+            {isUnitCourse ? e.diagUnitsHeading : e.diagHeading}
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {report.byLecture.map((item) => {
@@ -558,7 +592,8 @@ export function ProactiveExamView({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F2942]/10 pb-4">
             <p className="text-xs font-bold text-[#46607A] tabular-nums">
               {t.study.questionCounter} {currentIdx + 1} {t.home.ofWord} {questions.length} ·{' '}
-              {e.lectureWord} {displayQuestion.lectureId}
+              {localizedCourse.lectures.find((l) => l.id === displayQuestion.lectureId)
+                ?.shortLabel ?? `${e.lectureWord} ${displayQuestion.lectureId}`}
               {displayQuestion.englishTerm ? ` · ${displayQuestion.englishTerm}` : ''}
             </p>
             <button

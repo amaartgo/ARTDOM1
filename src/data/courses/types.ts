@@ -42,6 +42,8 @@ export interface CourseModule {
   instructor: string;
   description: string;
   sourceNotice: string;
+  unitType?: 'lecture' | 'unit';
+  examPerLecture?: number;
   lectures: LectureMeta[];
   questions: CourseQuestion[];
 }
